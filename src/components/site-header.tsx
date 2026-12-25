@@ -1,39 +1,68 @@
 "use client";
 
+import { useRef } from "react";
 import { profile } from "@/content/profile";
+import { groups } from "@/content/route";
 import { toggleMotion, useMotion } from "./motion-store";
 import styles from "./site-header.module.css";
 
-const links = [
-  { label: "Apps", href: "#apps" },
-  { label: "Systems", href: "#systems" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-];
-
 export function SiteHeader() {
   const motion = useMotion();
+  const index = useRef<HTMLDialogElement>(null);
+  const close = () => index.current?.close();
 
   return (
     <header className={styles.header}>
-      <a href="#top" className={styles.home} aria-label={`${profile.name}, back to top`}>
-        <svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true">
-          <path d="M2 22 11 3l5 9 5-9 9 19" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinejoin="round" strokeLinecap="round" />
-        </svg>
+      <a href="#hero" className={styles.home}>
+        {profile.name}
       </a>
-      <nav aria-label="Sections" className={styles.nav}>
-        {links.map(({ label, href }) => (
-          <a key={href} href={href}>
-            {label}
-          </a>
-        ))}
-      </nav>
+      <button type="button" onClick={() => index.current?.showModal()}>
+        All work
+      </button>
+      <a href="#contact">Contact</a>
       <button type="button" onClick={toggleMotion} className={styles.motion}>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
-          {motion ? <path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" /> : <path d="M4 2l10 6-10 6z" />}
+          <path d={motion ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M4 2l10 6-10 6z"} />
         </svg>
         <span>{motion ? "Pause motion" : "Play motion"}</span>
       </button>
+
+      <dialog ref={index} className={styles.index} aria-label="All work" onClick={(event) => event.target === index.current && close()}>
+        <div className={styles.sheet}>
+          <button type="button" onClick={close} className={styles.close}>
+            Close
+          </button>
+          {groups.map(({ id, title, stops }) => (
+            <section key={id}>
+              <h2>{title}</h2>
+              <ul>
+                {stops.map((stop) => (
+                  <li key={stop.id}>
+                    <a href={`#${stop.id}`} onClick={close}>
+                      {stop.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          <section>
+            <h2>About me</h2>
+            <ul>
+              <li>
+                <a href="#career" onClick={close}>
+                  Experience
+                </a>
+              </li>
+              <li>
+                <a href="#skills" onClick={close}>
+                  Skills
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </dialog>
     </header>
   );
 }

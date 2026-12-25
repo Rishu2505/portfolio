@@ -1,25 +1,20 @@
+import Image from "next/image";
+import { StopSection } from "@/components/stop-section";
 import { profile } from "@/content/profile";
 import styles from "./hero.module.css";
 
 export function Hero() {
   return (
-    <section id="top" data-stop="hero" className={styles.hero}>
-      <h1 className={styles.name}>
-        <span>Mukesh</span> <span>Kumar</span>
-      </h1>
-      <div className={styles.intro}>
-        <p>
-          {profile.role}. Ten years of taking products from system design to the App Store.
-        </p>
-        <div className={styles.actions}>
-          <a href="#apps" className="button">
-            See the apps
-          </a>
-          <a href={`mailto:${profile.email}`} className="button" data-quiet>
-            Email me
-          </a>
-        </div>
+    <StopSection id="hero" as="h1" title={profile.name} summary={profile.intro}>
+      <div className={styles.actions}>
+        <a href="#strng" className={styles.button}>
+          See my work
+        </a>
+        <a href={`mailto:${profile.email}`} className={styles.button} data-quiet>
+          Email me
+        </a>
       </div>
-    </section>
+      <Image src="/portrait.png" alt={`Portrait of ${profile.name}`} width={380} height={423} className={`still ${styles.portrait}`} />
+    </StopSection>
   );
 }

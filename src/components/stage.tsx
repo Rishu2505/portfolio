@@ -5,7 +5,7 @@ import type { World } from "@/scene/world";
 import { useMotion } from "./motion-store";
 import styles from "./stage.module.css";
 
-/** The sky and the 3D valley, fixed behind the page content. */
+/** The particle swarm, fixed behind the page content. */
 export function Stage() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const world = useRef<World | null>(null);
@@ -43,10 +43,5 @@ export function Stage() {
     };
   }, []);
 
-  return (
-    <div aria-hidden="true">
-      <div className={styles.sky} />
-      <canvas ref={canvas} className={styles.canvas} />
-    </div>
-  );
+  return <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />;
 }

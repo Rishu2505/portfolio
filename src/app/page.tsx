@@ -1,19 +1,17 @@
 import { SiteHeader } from "@/components/site-header";
 import { Stage } from "@/components/stage";
 import { profile } from "@/content/profile";
-import { About } from "@/sections/about";
-import { Apps } from "@/sections/apps";
+import { Career } from "@/sections/career";
 import { Contact } from "@/sections/contact";
-import { Experience } from "@/sections/experience";
 import { Hero } from "@/sections/hero";
-import { Skills } from "@/sections/skills";
-import { Systems } from "@/sections/systems";
+import { Work } from "@/sections/work";
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
   jobTitle: profile.role,
+  worksFor: { "@type": "Organization", name: "STRNG" },
   description: profile.description,
   url: profile.url,
   sameAs: [profile.github, profile.linkedin],
@@ -27,11 +25,8 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
-        <About />
-        <Apps />
-        <Systems />
-        <Experience />
-        <Skills />
+        <Work />
+        <Career />
       </main>
       <Contact />
     </>

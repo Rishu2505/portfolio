@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin } from "next/font/google";
+import { Anybody, Hanken_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const anek = Anek_Latin({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" });
 
 const title = `${profile.name}, ${profile.role.toLowerCase()}`;
 
@@ -17,12 +18,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: profile.description },
 };
 
-export const viewport: Viewport = { themeColor: "#16385a" };
+export const viewport: Viewport = { themeColor: "#1628e0" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={anek.className}>{children}</body>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+      <body>{children}</body>
     </html>
   );
 }
