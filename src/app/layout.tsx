@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Geologica } from "next/font/google";
+import { Albert_Sans, Marcellus } from "next/font/google";
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const geologica = Geologica({ subsets: ["latin"] });
+const display = Marcellus({ weight: "400", subsets: ["latin"], variable: "--font-display" });
+const text = Albert_Sans({ subsets: ["latin"], variable: "--font-text" });
 
 const title = `${profile.name}, ${profile.role.toLowerCase()}`;
 
@@ -17,11 +18,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: profile.description },
 };
 
-export const viewport: Viewport = { themeColor: "#dbe3e6" };
+export const viewport: Viewport = { themeColor: "#8fa9b8" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={geologica.className} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

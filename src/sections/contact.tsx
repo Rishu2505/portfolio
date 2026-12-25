@@ -1,21 +1,16 @@
-import { StopSection } from "@/components/stop-section";
+import Image from "next/image";
 import { profile } from "@/content/profile";
 import styles from "./contact.module.css";
 
 export function Contact() {
   return (
-    <footer>
-      <StopSection
-        id="contact"
-        chapter="contact"
-        title="Let’s talk"
-        summary="Tell me what you’re building and where you’re stuck."
-      >
-        <p>
-          <a href={`mailto:${profile.email}`} className={styles.email}>
-            {profile.email}
-          </a>
-        </p>
+    <footer id="contact" data-stop="contact" data-tone="dark" className={styles.contact}>
+      <div className={styles.words}>
+        <h2>Let’s talk</h2>
+        <p className={styles.lead}>Tell me what you’re building and where you’re stuck.</p>
+        <a href={`mailto:${profile.email}`} className={styles.email}>
+          {profile.email}
+        </a>
         <p>Based in {profile.location}. I’ve worked remotely with teams in the UK, US and Singapore.</p>
         <ul className="links">
           <li>
@@ -29,7 +24,8 @@ export function Contact() {
             </a>
           </li>
         </ul>
-      </StopSection>
+      </div>
+      <Image src="/portrait.png" alt={`Portrait of ${profile.name}`} width={380} height={423} className={styles.portrait} />
     </footer>
   );
 }

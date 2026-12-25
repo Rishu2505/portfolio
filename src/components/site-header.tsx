@@ -13,7 +13,7 @@ export function SiteHeader() {
 
   return (
     <header className={styles.header}>
-      <a href="#hero" className={styles.home}>
+      <a href="#top" className={styles.home}>
         {profile.name}
       </a>
       <button type="button" onClick={() => index.current?.showModal()}>
@@ -21,46 +21,31 @@ export function SiteHeader() {
       </button>
       <a href="#contact">Contact</a>
       <button type="button" onClick={toggleMotion} className={styles.motion}>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
-          <path d={motion ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z" : "M4 2l10 6-10 6z"} />
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
+          <path d={motion ? "M3 2h3v12H3zM10 2h3v12h-3z" : "M4 2l10 6-10 6z"} />
         </svg>
         <span>{motion ? "Pause motion" : "Play motion"}</span>
       </button>
 
-      <dialog ref={index} className={styles.index} aria-label="All work" onClick={(event) => event.target === index.current && close()}>
+      <dialog ref={index} data-tone="light" className={styles.index} aria-label="All work">
         <div className={styles.sheet}>
           <button type="button" onClick={close} className={styles.close}>
             Close
           </button>
-          {groups.map(({ id, title, stops }) => (
-            <section key={id}>
+          {groups.map(({ title, items }) => (
+            <section key={title}>
               <h2>{title}</h2>
               <ul>
-                {stops.map((stop) => (
-                  <li key={stop.id}>
-                    <a href={`#${stop.id}`} onClick={close}>
-                      {stop.title}
+                {items.map(({ id, title: name }) => (
+                  <li key={id}>
+                    <a href={`#${id}`} onClick={close}>
+                      {name}
                     </a>
                   </li>
                 ))}
               </ul>
             </section>
           ))}
-          <section>
-            <h2>About me</h2>
-            <ul>
-              <li>
-                <a href="#career" onClick={close}>
-                  Experience
-                </a>
-              </li>
-              <li>
-                <a href="#skills" onClick={close}>
-                  Skills
-                </a>
-              </li>
-            </ul>
-          </section>
         </div>
       </dialog>
     </header>

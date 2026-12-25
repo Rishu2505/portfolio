@@ -1,23 +1,51 @@
-import type { Stop } from "./stops";
+import type { Project } from "./project";
 import { client, earlier, openSource, own, strng } from "./work";
 
-export const groups = [
-  { id: "strng-chapter", title: "Now at STRNG", stops: strng },
-  { id: "client-chapter", title: "Shipped for clients", stops: [...client, openSource] },
-  { id: "own-chapter", title: "Ventures and AI", stops: own },
-  { id: "earlier-chapter", title: "Earlier work", stops: earlier },
-] as const satisfies readonly { id: string; title: string; stops: readonly Stop[] }[];
+export type Stop = Project & {
+  /** Dark words on a bright sky, or light words on a dark one. */
+  tone: "dark" | "light";
+  /** Puts the words on the right. */
+  flipped?: boolean;
+};
 
-type Place = Pick<Stop, "id" | "chapter" | "title" | "clips">;
+const stop = (project: Project, tone: Stop["tone"], flipped = false): Stop => ({ ...project, tone, flipped });
 
-/** Every stop in page order. Matches the data-stop attributes. */
-export const route: readonly Place[] = [
-  { id: "hero", chapter: "intro", title: "Hello" },
-  ...groups.flatMap(({ stops }): readonly Stop[] => stops),
-  { id: "career", chapter: "career", title: "Ten years" },
-  { id: "skills", chapter: "career", title: "Skills" },
-  { id: "contact", chapter: "contact", title: "Say hi" },
+/** The projects that get a place of their own on the water, in order. */
+export const stops: readonly Stop[] = [
+  ...strng.map((project) => stop(project, "dark")),
+  ...client.map((project, index) => stop(project, "dark", index % 2 === 1)),
+  stop(openSource, "dark"),
+  stop(own[0], "dark", true),
+  stop(own[1], "light"),
+  stop(own[2], "light", true),
+  stop(own[3], "light"),
+  stop(own[4], "light"),
 ];
 
-/** These chapters put the words on the right and the phone on the left. */
-export const isFlipped = (chapter: Stop["chapter"]) => chapter === "own";
+/** Every place the camera visits. Matches the data-stop attributes on the page. */
+export const route: readonly { id: string; tone: Stop["tone"]; flipped?: boolean }[] = [
+  { id: "top", tone: "dark" },
+  ...stops,
+  { id: "earlier", tone: "light" },
+  { id: "career", tone: "light" },
+  { id: "skills", tone: "light" },
+  { id: "contact", tone: "dark" },
+];
+
+export const clipsOf = (id: string) => stops.find((entry) => entry.id === id)?.clips ?? [];
+
+/** Everything, as listed in the index. */
+export const groups: readonly { title: string; items: readonly { id: string; title: string }[] }[] = [
+  { title: "Now at STRNG", items: strng },
+  { title: "Shipped for clients", items: [...client, openSource] },
+  { title: "Ventures and AI", items: own },
+  { title: "Earlier work", items: earlier },
+  {
+    title: "About me",
+    items: [
+      { id: "career", title: "Ten years, five teams" },
+      { id: "skills", title: "What I work with" },
+      { id: "contact", title: "Contact" },
+    ],
+  },
+];

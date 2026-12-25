@@ -1,10 +1,17 @@
-:root {
-  /* The 3D scene moves these as the visitor scrolls. */
-  --ground: #dbe3e6;
-  --ink: #10191d;
+:root,
+[data-tone="dark"] {
+  --ink: #0d2233;
+  --mist: 246 238 226;
+}
 
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --text-lead: clamp(1.15rem, 1.5vw, 1.45rem);
+[data-tone="light"] {
+  --ink: #fbf6ee;
+  --mist: 11 25 44;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --text-lead: clamp(1.2rem, 1.55vw, 1.55rem);
 }
 
 *,
@@ -26,93 +33,69 @@ dd {
   padding: 0;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
 }
 
 html {
-  background: var(--ground);
+  background: #cfb7a4;
 }
 
+/* One day from top to bottom, for when the 3D scene can't run. */
 body {
+  background: linear-gradient(#8fa9b8, #ffc79a 6%, #a3c6d8 16%, #dcebf0 42%, #ffd08a 50%, #f0905c 60%, #7c4a62 66%, #13284a 74%, #071222 86%, #0c1f38 94%, #ffc79a 97%);
   color: var(--ink);
-  font-size: 1rem;
-  font-weight: 350;
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  font-weight: 450;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+}
+
 h2 {
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.8rem, 5.9vw, 6.75rem);
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 a {
   color: inherit;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 0.08em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
 a:hover {
-  text-decoration-thickness: 0.16em;
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.1rem 1.5rem;
+  gap: 0 1.75rem;
 }
 
 .links a {
   display: inline-block;
-  padding-block: 0.5rem;
+  padding-block: 0.6rem;
   font-weight: 600;
 }
 
 /* Still pictures, for when the 3D scene can't run. */
-.still {
-  position: absolute;
-  top: 14svh;
-  right: var(--gutter);
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-end;
-  width: 48vw;
-  object-fit: contain;
-}
-
-.still img {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 55svh;
-}
-
 [data-scene="loading"] .still,
 [data-scene="on"] .still {
   display: none;
-}
-
-@media (max-aspect-ratio: 1/1) {
-  .still {
-    top: 5rem;
-    left: var(--gutter);
-    width: auto;
-    height: 38svh;
-    justify-content: flex-start;
-  }
-
-  .still img {
-    max-height: 100%;
-  }
 }

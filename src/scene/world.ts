@@ -1,258 +1,256 @@
 import * as THREE from "three";
-import { isFlipped, route } from "@/content/route";
+import { profile } from "@/content/profile";
+import { clipsOf, route } from "@/content/route";
+import { createDaylight } from "./daylight";
 import { createJourney } from "./journey";
 import { clamp, damp, lerp, smoothstep } from "./math";
-import { createPhone } from "./phone";
-import { screenCard } from "./phone/artwork";
-import { createDisplayMaterial, type Picture } from "./phone/display";
-import { createFootage } from "./phone/footage";
-import { WIDTH } from "./phone/shapes";
-import { poses, type Pose } from "./poses";
-import { createStudio } from "./studio";
-import { applyTheme, themes } from "./theme";
+import { createDoorways } from "./sculptures/doorways";
+import { createFilms } from "./sculptures/films";
+import { createFrames } from "./sculptures/frames";
+import { createLanterns } from "./sculptures/lanterns";
+import { createName } from "./sculptures/name";
+import { createPlanets } from "./sculptures/planets";
+import { createRings } from "./sculptures/rings";
+import { createSilk } from "./sculptures/silk";
+import { createVoice } from "./sculptures/voice";
+import { places, shots } from "./shots";
+import { createSky } from "./sky";
+import { createWater } from "./water";
 
-const FIELD_OF_VIEW = 30;
-const DISTANCE = 11.4;
-const VIEW_HEIGHT = 2 * Math.tan(THREE.MathUtils.degToRad(FIELD_OF_VIEW / 2)) * DISTANCE;
-const INTRO_SECONDS = 2.4;
-const RING_SIZE = 8;
-const ROW_SIZE = 4;
-const ringColours = ["#ff5a1c", "#10191d", "#0b6b50", "#e4ecef", "#2b6cff", "#ff5a1c", "#10191d", "#0b6b50"];
+const FIELD_OF_VIEW = 36;
+const INTRO_SECONDS = 3.6;
 
 export type World = {
   setMotion(enabled: boolean): void;
   dispose(): void;
 };
 
-const stops = route.map((stop) => ({ ...stop, pose: poses[stop.id] }));
-
-/** Every numeric part of a pose, blended. */
-function blend(a: Pose, b: Pose, t: number) {
-  const mix = (key: "spread" | "front" | "rear" | "row" | "ring") => lerp(a[key], b[key], t);
-  return {
-    turn: a.turn.map((value, axis) => lerp(value, b.turn[axis], t)),
-    zoom: Math.exp(lerp(Math.log(a.zoom), Math.log(b.zoom), t)),
-    spread: mix("spread"),
-    front: mix("front"),
-    rear: mix("rear"),
-    row: mix("row"),
-    ring: mix("ring"),
-  };
-}
+const stops = route.map((stop) => ({ ...stop, shot: shots[stop.id] }));
+const last = stops.length - 1;
+const indexOf = (id: string) => stops.findIndex((stop) => stop.id === id);
 
 export function createWorld(canvas: HTMLCanvasElement, options: { motion: boolean; onReady: () => void }): World {
   const compact = window.innerWidth < 768;
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
-  renderer.setClearColor(0, 0);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.NeutralToneMapping;
-  renderer.shadowMap.enabled = true;
-  let pixelRatio = Math.min(window.devicePixelRatio, 2);
+  renderer.setClearColor(0, 0);
+  let pixelRatio = Math.min(window.devicePixelRatio, compact ? 2 : 1.75);
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, 0.5, 40);
-  camera.position.z = DISTANCE;
-  const studio = createStudio(renderer);
-  scene.environment = studio.environment;
-  if (compact) studio.sun.shadow.mapSize.set(1024, 1024);
-  scene.add(studio.sun);
+  const camera = new THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, 0.3, 4000);
+  const daylight = createDaylight();
+  const { uniforms: light } = daylight;
+  const sky = createSky(daylight);
+  const water = createWater(sky);
+  const haze = new THREE.FogExp2(0, 0.0075);
+  const sun = new THREE.DirectionalLight();
+  scene.fog = haze;
+  scene.add(sky.mesh, water.mesh, sun, sun.target);
 
-  const phone = createPhone(studio.environment);
-  const body = new THREE.Group();
-  body.add(phone.root);
-  scene.add(body);
+  // Metal is only as good as what it reflects, so it reflects the real sky.
+  const surroundings = new THREE.Scene();
+  surroundings.add(new THREE.Mesh(sky.mesh.geometry, sky.mesh.material));
+  const cube = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+  const cubeCamera = new THREE.CubeCamera(0.1, 10, cube);
+  scene.environment = cube.texture;
 
-  // Simpler phones that join in when a project needs a group.
-  const { shell } = phone;
-  const companions = Array.from({ length: RING_SIZE - 1 }, () => {
-    const display = createDisplayMaterial();
-    const shellMesh = new THREE.Mesh(shell.body, shell.material);
-    const border = new THREE.Mesh(shell.screen, shell.border);
-    border.scale.set(1.03, 1.015, 1);
-    border.position.z = 0.0905;
-    const screen = new THREE.Mesh(shell.screen, display.material);
-    screen.position.z = 0.092;
-    const sheen = new THREE.Mesh(shell.screen, shell.sheen);
-    sheen.position.z = 0.094;
-    const root = new THREE.Group().add(shellMesh, border, screen, sheen);
-    shellMesh.castShadow = shellMesh.receiveShadow = true;
-    root.visible = false;
-    body.add(root);
-    return { root, display };
-  });
+  const metal = new THREE.MeshStandardMaterial({ color: "#efe6da", metalness: 1, roughness: 0.15 });
+  const mirror = new THREE.MeshStandardMaterial({ color: "#f6efe6", metalness: 1, roughness: 0.04 });
+  const graphite = new THREE.MeshStandardMaterial({ color: "#5d6a75", metalness: 1, roughness: 0.3 });
 
-  const footage = stops.map(({ clips = [] }) => clips.map((clip) => createFootage(clip, () => requestFrame())));
-
-  // Title cards are only drawn for the stops where the screen can be seen.
-  const cards = new Map<number, Picture>();
-  let photo: HTMLImageElement | undefined;
-  const card = (index: number): Picture | undefined => {
-    const stop = stops[index];
-    if (!cards.has(index)) {
-      const isHero = stop.id === "hero";
-      if (isHero && !photo) return undefined;
-      const texture = screenCard(stop.title, ...themes[stop.chapter].card, isHero ? photo : undefined);
-      cards.set(index, { texture, aspect: 660 / 1448 });
-    }
-    return cards.get(index);
+  type Rise = {
+    /** Distances at which a sculpture starts to rise from the lake, and stands. */
+    from: number;
+    to: number;
+    /** How far it reaches back along the route. */
+    depth?: number;
   };
-  const picture = (index: number) => footage[index][0]?.picture ?? card(index);
-  const ringCards = ringColours.map((colour): Picture => {
-    const isLight = colour === "#e4ecef" || colour === "#ff5a1c";
-    return { texture: screenCard("TapKro", colour, isLight ? "#10191d" : "#fff"), aspect: 660 / 1448 };
+  const sculptures: { root: THREE.Object3D; rest: number; rise: Rise }[] = [];
+  const stand = <T extends { root: THREE.Object3D }>(sculpture: T, id: keyof typeof places, rise: Rise = { from: 56, to: 33 }) => {
+    const [x, y, z] = places[id];
+    sculpture.root.position.set(x, y, z);
+    scene.add(sculpture.root);
+    sculptures.push({ root: sculpture.root, rest: y, rise });
+    return sculpture;
+  };
+  /** Turns a sculpture beside the route to face the camera. */
+  const face = (root: THREE.Object3D, id: string, amount = 0.8) => {
+    const [x, , z] = shots[id].camera;
+    root.rotation.y = Math.atan2(x - root.position.x, z - root.position.z) * amount;
+  };
+
+  const portrait = window.innerWidth < window.innerHeight;
+  const name = createName(portrait ? profile.name.split(" ") : [profile.name], renderer);
+  name.root.position.set(...places.name);
+  scene.add(name.root);
+  const rings = stand(createRings(metal, 7), "rings", { from: 400, to: 300 });
+  const halo = stand(createRings(metal, 1), "halo", { from: 50, to: 37 });
+  halo.update(0, 1);
+  const planets = stand(createPlanets(mirror), "tapkro");
+  const silk = stand(createSilk(metal, daylight), "tryon-ugc");
+  const voice = stand(createVoice(graphite), "pca-dictation");
+  const doorways = stand(createDoorways(sky, metal), "genio");
+  const frames = stand(createFrames(metal), "video-engine", { from: 48, to: 22, depth: 50 });
+  const lanterns = stand(createLanterns(light.uHorizon), "earlier", { from: 118, to: 84, depth: 80 });
+  face(silk.root, "tryon-ugc", 0.7);
+  face(voice.root, "pca-dictation");
+  face(doorways.root, "genio");
+  const films = (["easyed", "spontaneous", "force-for-good", "agrim", "open-source"] as const).map((id) => {
+    const group = stand(createFilms(clipsOf(id), id === "open-source" ? 6.7 : 6.8, graphite), id);
+    face(group.root, id);
+    return { index: indexOf(id), ...group };
   });
+
+  const curve = (key: "camera" | "target") => new THREE.CatmullRomCurve3(stops.map(({ shot }) => new THREE.Vector3(...shot[key])), false, "catmullrom", 0.35);
+  const [cameraPath, targetPath] = [curve("camera"), curve("target")];
 
   const journey = createJourney();
-  const last = stops.length - 1;
-  const rowIndex = stops.findIndex(({ pose }) => pose.row);
-  const labels = [...document.querySelectorAll<HTMLElement>("[data-label]")].map((element) => {
-    const [id, order] = element.dataset.label!.split(":");
-    const index = stops.findIndex((stop) => stop.id === id);
-    return { element, index, part: stops[index].pose.labels![Number(order)].part };
-  });
-
   let motion = options.motion;
   let position = journey.position();
-  let elapsed = 0;
+  let elapsed = 40;
   let intro = motion ? 0 : 1;
   let previous = 0;
   let frameHandle = 0;
   let ready = false;
   let disposed = false;
   let slowFrames = 0;
-  let wide = true;
-  let viewWidth = VIEW_HEIGHT;
-  let pop = 0;
-  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+  let aspect = 1;
+  let litAt = -1;
+  let litAgo = 0;
   const root = document.documentElement;
-  const focusA = new THREE.Vector3();
-  const focusB = new THREE.Vector3();
-  const point = new THREE.Vector3();
+  const target = new THREE.Vector3();
+  const eye = new THREE.Vector3();
+  const forward = new THREE.Vector3();
+  const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
   const layout = () => {
     const { clientWidth: width, clientHeight: height } = canvas;
-    wide = width / height > 1;
-    viewWidth = (VIEW_HEIGHT * width) / height;
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
+    aspect = width / height;
+    camera.aspect = aspect;
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
+    water.resize(width * pixelRatio, height * pixelRatio, compact ? 0.5 : 0.6);
   };
 
-  /** Where the phone sits on screen for a stop, and how large it is. */
-  const composition = (index: number) => {
-    const { id, chapter, pose } = stops[index];
-    const isList = id === "career" || id === "skills";
-    if (!wide) {
-      if (isList) return { x: viewWidth * 0.42, y: VIEW_HEIGHT * 0.3, scale: 0.4 };
-      const isHero = id === "hero";
-      const isShort = canvas.clientHeight < 700;
-      let scale = isShort ? 0.5 : isHero ? 0.6 : 0.54;
-      if (pose.row) scale = Math.min(0.62, (viewWidth * 0.9) / 4.9);
-      else if (pose.turn[2] > 1) scale = Math.min(0.62, (viewWidth * 0.9) / 4.7);
-      return { x: 0, y: VIEW_HEIGHT * (isHero ? 0.09 : 0.2), scale: scale * Math.min(1, viewWidth / 2.5) };
+  /** How far to slide the picture so the words have room, as a share of the screen. */
+  const offset = (index: number) => {
+    const { id, flipped } = stops[index];
+    if (aspect < 1) return { x: 0, y: id === "top" ? 0 : 0.2 };
+    if (id === "top" || id === "career" || id === "skills") return { x: 0, y: 0 };
+    return { x: flipped ? 0.215 : -0.215, y: 0 };
+  };
+
+  const draw = () => {
+    sky.mesh.visible = water.mesh.visible = false;
+    water.reflect(renderer, scene, camera);
+    sky.mesh.visible = water.mesh.visible = true;
+    renderer.render(scene, camera);
+  };
+
+  /** Draws every sculpture once out of sight, so none of them stutters when it first appears. */
+  const prepare = () => {
+    const changed: { object: THREE.Object3D; visible: boolean; frustumCulled: boolean }[] = [];
+    for (const { root: sculpture } of sculptures) {
+      sculpture.traverse((object) => {
+        changed.push({ object, visible: object.visible, frustumCulled: object.frustumCulled });
+        object.visible = true;
+        object.frustumCulled = false;
+      });
     }
-    const room = Math.min(1, viewWidth / 9.2);
-    if (id === "hero") return { x: 0, y: -0.1, scale: room };
-    const side = isFlipped(chapter) ? -1 : 1;
-    return { x: viewWidth * (isList ? 0.33 : pose.focus ? 0.255 : 0.215) * side, y: 0, scale: room };
+    draw();
+    for (const { object, visible, frustumCulled } of changed) Object.assign(object, { visible, frustumCulled });
   };
-
-  const focusOf = (pose: Pose, out: THREE.Vector3) => (pose.focus ? phone.locate(pose.focus, out) : out.set(0, 0, 0));
 
   const render = (delta: number) => {
-    elapsed += motion ? delta : 0;
-    const target = journey.position();
-    if (!motion) position = Math.round(target);
+    if (motion) {
+      elapsed += delta;
+      intro = Math.min(1, intro + delta / INTRO_SECONDS);
+    } else intro = 1;
+
+    const goal = journey.position();
+    if (!motion) position = Math.round(goal);
     else {
-      // After a jump, pick up next to the destination instead of flicking
-      // through everything in between.
-      if (Math.abs(target - position) > 1.6) position = clamp(target + (target > position ? -0.6 : 0.6), 0, last);
-      position = damp(position, target, 6, delta);
-      if (Math.abs(position - target) < 0.0004) position = target;
+      // After a jump, pick up next to the destination instead of racing there.
+      if (Math.abs(goal - position) > 1.6) position = clamp(goal + (goal > position ? -0.7 : 0.7), 0, last);
+      position = damp(position, goal, 4.5, delta);
+      if (Math.abs(position - goal) < 0.0003) position = goal;
     }
-    const index = Math.min(Math.floor(position), last);
-    const next = Math.min(index + 1, last);
+    const index = Math.min(Math.floor(position), last - 1);
     const mix = position - index;
-    const [a, b] = [stops[index].pose, stops[next].pose];
-    const pose = blend(a, b, mix);
+    const [a, b] = [stops[index].shot, stops[index + 1].shot];
 
-    intro = motion ? Math.min(1, intro + delta / INTRO_SECONDS) : 1;
-    pop = damp(pop, 0, 4, delta);
-    pointer.x = damp(pointer.x, motion ? pointer.targetX : 0, 5, delta);
-    pointer.y = damp(pointer.y, motion ? pointer.targetY : 0, 5, delta);
+    // The day, and the sunrise that opens the page.
+    daylight.set(a.moment, b.moment, mix, lerp(a.sun, b.sun, mix));
+    const waking = 1 - Math.pow(1 - intro, 3);
+    light.uSun.value.y -= (1 - waking) * 0.09;
+    light.uSun.value.normalize();
+    sky.uniforms.uDrift.value = elapsed * 0.02;
 
-    // On load the parts fly together. A click makes them breathe apart again.
-    const open = Math.pow(1 - intro, 3);
-    phone.arrange(pose.spread + open * 1.1 + pop * 0.12, pose.front, pose.rear);
+    // The camera.
+    cameraPath.getPoint(position / last, camera.position);
+    targetPath.getPoint(position / last, target);
+    const back = Math.max(1, lerp(1.15, 1, smoothstep(0, 1, Math.abs(position))) / aspect);
+    if (back > 1) camera.position.sub(target).multiplyScalar(lerp(1, back, 0.72)).add(target);
+    pointer.x = damp(pointer.x, motion ? pointer.targetX : 0, 2.5, delta);
+    pointer.y = damp(pointer.y, motion ? pointer.targetY : 0, 2.5, delta);
+    camera.position.x += pointer.x * 0.9;
+    camera.position.y = Math.max(0.7, camera.position.y + pointer.y * 0.35 + Math.sin(elapsed * 0.35) * 0.06);
+    camera.lookAt(target);
+    const { clientWidth: width, clientHeight: height } = canvas;
+    const [from, to] = [offset(index), offset(index + 1)];
+    camera.setViewOffset(width, height, width * lerp(from.x, to.x, mix), height * lerp(from.y, to.y, mix), width, height);
+    camera.updateMatrixWorld();
+    camera.getWorldDirection(forward);
 
-    const from = composition(index);
-    const to = composition(next);
-    const scale = pose.zoom * lerp(from.scale, to.scale, mix);
-    const calm = 1 / Math.max(1, pose.zoom / 1.5);
-    body.rotation.set(
-      pose.turn[0] + (Math.sin(elapsed * 0.6) * 0.03 - pointer.y * 0.16) * calm + open * 0.5,
-      pose.turn[1] + (Math.sin(elapsed * 0.45) * 0.07 + pointer.x * 0.28) * calm - open * 1.6,
-      pose.turn[2],
-    );
-    body.scale.setScalar(scale);
-    // The part in focus stays put on screen while the phone turns around it.
-    point.lerpVectors(focusOf(a, focusA), focusOf(b, focusB), mix).multiplyScalar(-scale).applyEuler(body.rotation);
-    body.position.set(
-      lerp(from.x, to.x, mix) + point.x,
-      lerp(from.y, to.y, mix) + point.y + Math.sin(elapsed * 0.8) * 0.03,
-      point.z,
-    );
+    // The air between the camera and everything else takes the colour of the horizon.
+    const facing = Math.max(0, forward.dot(light.uSun.value));
+    haze.color.copy(light.uHorizon.value).lerp(light.uGlow.value, Math.pow(facing, 5) * 0.2);
+    sun.position.copy(light.uSun.value).multiplyScalar(60).add(camera.position);
+    sun.target.position.copy(camera.position);
+    sun.color.copy(light.uSunColour.value).multiplyScalar(0.16);
+    litAgo += delta;
+    if (Math.abs(position - litAt) > 0.004 && (litAgo > 0.09 || litAt < 0 || position === goal)) {
+      cubeCamera.update(renderer, surroundings);
+      cube.texture.needsPMREMUpdate = true;
+      litAt = intro < 1 ? -1 : position;
+      litAgo = 0;
+    }
 
-    footage.forEach((clips, stop) => {
-      const offset = Math.abs(position - stop);
-      clips.forEach((clip) => clip.update(offset < 1.3, motion && offset < 0.45 && !document.hidden));
-    });
-    const wipe = smoothstep(0.25, 0.75, mix);
-    phone.display.show(picture(index), picture(next), wipe);
+    // The name rises with the sun, and slips back under as the journey starts.
+    const sunk = Math.max(1 - smoothstep(0.1, 1, waking), smoothstep(0.05, 0.62, position));
+    const breadth = 2 * Math.tan(THREE.MathUtils.degToRad(FIELD_OF_VIEW / 2)) * (camera.position.z - name.root.position.z) * aspect;
+    if (position < 0.1) name.root.scale.setScalar(Math.min(1.1, (breadth * 0.84) / name.width));
+    name.root.position.y = -sunk * (name.height + 0.3) - 0.28;
 
-    const spin = elapsed * 0.25;
-    const slot = (order: number, object: THREE.Object3D) => {
-      const angle = (order / RING_SIZE) * Math.PI * 2 + spin;
-      const inRow = order < ROW_SIZE ? pose.row : 0;
-      object.position.set(
-        (order - (ROW_SIZE - 1) / 2) * (WIDTH + 0.16) * inRow + Math.sin(angle) * 3 * pose.ring,
-        0,
-        Math.cos(angle) * 3 * pose.ring - order * 0.01,
-      );
-      object.rotation.y = pose.ring * (((angle + Math.PI) % (Math.PI * 2)) - Math.PI);
-    };
-    slot(0, phone.root);
-    const isRing = pose.ring > pose.row;
-    companions.forEach(({ root: companion, display }, i) => {
-      const order = i + 1;
-      companion.visible = pose.ring > 0.02 || (pose.row > 0.02 && order < ROW_SIZE);
-      if (!companion.visible) return;
-      slot(order, companion);
-      const image = isRing ? ringCards[order] : footage[rowIndex][order]?.picture;
-      display.show(image, image, 0);
-    });
+    rings.update(elapsed, lerp(a.order ?? 1, b.order ?? 1, smoothstep(0, 1, mix)));
+    planets.update(elapsed);
+    silk.update(elapsed);
+    voice.update(elapsed);
+    frames.update(elapsed);
+    lanterns.update(elapsed, (height * pixelRatio) / (2 * Math.tan(THREE.MathUtils.degToRad(FIELD_OF_VIEW / 2))));
+    // Everything waits under the lake until the camera comes near.
+    const along = cameraPath.getPoint(position / last, eye).z;
+    for (const { root: sculpture, rest, rise } of sculptures) {
+      const ahead = along - sculpture.position.z;
+      sculpture.visible = ahead < rise.from && ahead > -(rise.depth ?? 6);
+      sculpture.position.y = rest - smoothstep(rise.to, rise.from, ahead) * 11;
+    }
+    name.root.visible = sunk < 1;
+    for (const film of films) {
+      const away = Math.abs(position - film.index);
+      film.update(away < 1.6, motion && away < 0.5 && !document.hidden, requestFrame);
+    }
 
-    phone.chips.forEach((material, name) => {
-      const lit = Math.max(a.focus === name ? 1 - mix * 2 : 0, b.focus === name ? mix * 2 - 1 : 0);
-      material.emissiveIntensity = Math.max(0, lit) * (0.42 + Math.sin(elapsed * 2.4) * 0.12);
-    });
+    water.flow(motion ? delta : 0, camera.position);
+    if (!ready) prepare();
+    draw();
 
-    applyTheme(position, root);
-    body.updateMatrixWorld();
-    labels.forEach(({ element, index: stop, part }) => {
-      const strength = 1 - smoothstep(0.02, 0.2, Math.abs(position - stop));
-      element.style.opacity = strength.toFixed(3);
-      if (!strength) return;
-      phone.locate(part, point, true).applyMatrix4(phone.root.matrixWorld).project(camera);
-      element.style.transform = `translate(${((point.x + 1) / 2) * canvas.clientWidth}px, ${((1 - point.y) / 2) * canvas.clientHeight}px)`;
-    });
-
-    renderer.render(scene, camera);
+    root.dataset.tone = stops[Math.round(position)].tone;
     if (!ready) {
       ready = true;
       options.onReady();
     }
-    return position !== target;
+    return position !== goal;
   };
 
   const tick = (now: number) => {
@@ -260,12 +258,12 @@ export function createWorld(canvas: HTMLCanvasElement, options: { motion: boolea
     const raw = (now - previous) / 1000;
     previous = now;
     const moving = render(clamp(raw, 0.001, 0.05));
-
-    // Drop the resolution once if this machine can't keep up.
-    if (ready && pixelRatio > 1) {
-      slowFrames = raw > 0.026 && raw < 0.2 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-      if (slowFrames > 40) {
-        pixelRatio = 1;
+    // Lower the resolution in steps if this machine can't keep up.
+    if (pixelRatio > 1) {
+      slowFrames = raw > 0.024 && raw < 0.2 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      if (slowFrames > 24) {
+        slowFrames = 0;
+        pixelRatio = Math.max(1, pixelRatio - 0.35);
         layout();
       }
     }
@@ -276,12 +274,19 @@ export function createWorld(canvas: HTMLCanvasElement, options: { motion: boolea
     if (!frameHandle && !document.hidden && !disposed) frameHandle = requestAnimationFrame(tick);
   }
 
-  const image = new Image();
-  image.src = "/portrait.png";
-  image.decode().then(() => {
-    photo = image;
-    requestFrame();
-  });
+  // Touching the water leaves ripples.
+  const raycaster = new THREE.Raycaster();
+  const surface = new THREE.Plane(new THREE.Vector3(0, 1, 0));
+  const touched = new THREE.Vector3();
+  const lastTouch = new THREE.Vector3(Infinity, 0, 0);
+  const touch = (event: PointerEvent, strength: number, spacing: number) => {
+    if (!motion) return;
+    raycaster.setFromCamera(new THREE.Vector2((event.clientX / window.innerWidth) * 2 - 1, 1 - (event.clientY / window.innerHeight) * 2), camera);
+    if (!raycaster.ray.intersectPlane(surface, touched) || touched.distanceTo(camera.position) > 70) return;
+    if (touched.distanceTo(lastTouch) < spacing) return;
+    lastTouch.copy(touched);
+    water.touch(touched.x, touched.z, strength);
+  };
 
   const controller = new AbortController();
   const listen = { signal: controller.signal, passive: true };
@@ -292,15 +297,16 @@ export function createWorld(canvas: HTMLCanvasElement, options: { motion: boolea
       if (event.pointerType !== "mouse") return;
       pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
       pointer.targetY = 1 - (event.clientY / window.innerHeight) * 2;
+      touch(event, 0.05, 1.3);
     },
     listen,
   );
+  window.addEventListener("pointerdown", (event) => touch(event, 0.16, 0), listen);
   root.addEventListener("pointerleave", () => Object.assign(pointer, { targetX: 0, targetY: 0 }), listen);
-  window.addEventListener("click", () => (pop = motion ? 1 : 0), listen);
   document.addEventListener(
     "visibilitychange",
     () => {
-      if (document.hidden) footage.flat().forEach((clip) => clip.update(false, false));
+      if (document.hidden) films.forEach((film) => film.update(false, false, requestFrame));
       requestFrame();
     },
     listen,
@@ -311,8 +317,6 @@ export function createWorld(canvas: HTMLCanvasElement, options: { motion: boolea
   });
   observer.observe(canvas);
   layout();
-  companions.forEach(({ root: companion }) => (companion.visible = true));
-  renderer.compile(scene, camera);
   requestFrame();
 
   return {
@@ -326,7 +330,9 @@ export function createWorld(canvas: HTMLCanvasElement, options: { motion: boolea
       observer.disconnect();
       journey.dispose();
       cancelAnimationFrame(frameHandle);
-      footage.flat().forEach((clip) => clip.dispose());
+      films.forEach((film) => film.dispose());
+      water.dispose();
+      cube.dispose();
       renderer.dispose();
     },
   };

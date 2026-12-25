@@ -1,0 +1,93 @@
+/* Longer lists, read by lantern light and under the stars. */
+.section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 200svh;
+  padding: 8rem var(--gutter);
+  scroll-margin-top: 0;
+  color: var(--ink);
+}
+
+.section > * {
+  position: relative;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, rgb(var(--mist) / 0.46) 28% 72%, transparent);
+}
+
+.section h3 {
+  font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+  line-height: 1.1;
+}
+
+.strong {
+  font-weight: 650;
+}
+
+.projects,
+.skills,
+.education {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 2.75rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.projects p {
+  margin-top: 0.5rem;
+  max-width: 28rem;
+}
+
+.projects li {
+  scroll-margin-top: 30svh;
+}
+
+.roles {
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.roles li {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 0.35rem 2rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid rgb(251 246 238 / 0.35);
+}
+
+.roles li > :last-child {
+  text-align: right;
+}
+
+.skills {
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+
+.skills dt {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+
+.skills + h3 {
+  margin-top: 5rem;
+}
+
+.education {
+  gap: 1.25rem clamp(2rem, 5vw, 5rem);
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 55rem) {
+  .roles li {
+    grid-template-columns: 1fr;
+  }
+
+  .roles li > :last-child {
+    text-align: left;
+  }
+}

@@ -1,86 +1,87 @@
-/* Sits below the canvas, so the phone stands in front of the name. */
 .hero {
   position: relative;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  height: 100svh;
-  margin-bottom: 35svh;
-  padding: 5rem var(--gutter) clamp(1.5rem, 5svh, 3rem);
-}
-
-.hero h1 {
-  grid-column: 1 / -1;
-  align-self: center;
   display: flex;
   justify-content: space-between;
-  font-size: min(8.7vw, 30svh);
-}
-
-.intro {
-  max-width: 24rem;
-  font-size: var(--text-lead);
-  font-weight: 500;
-  line-height: 1.3;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  justify-self: end;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0 1.4rem;
-  border: 2px solid var(--ink);
-  border-radius: 1.5rem;
-  background: var(--ink);
-  color: var(--ground);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.button[data-quiet],
-.button:hover {
-  background: transparent;
+  height: 100svh;
+  margin-bottom: 55svh;
+  padding: clamp(5rem, 15svh, 9rem) var(--gutter) clamp(1.5rem, 5svh, 3rem);
   color: var(--ink);
 }
 
-.button[data-quiet]:hover {
-  background: var(--ink);
-  color: var(--ground);
+.hero h1 {
+  position: absolute;
+  top: 32svh;
+  left: var(--gutter);
+  font-size: clamp(3.6rem, 12vw, 13rem);
+  letter-spacing: -0.02em;
 }
 
-.hero .portrait {
-  right: 0;
-  left: 0;
+:global([data-scene="loading"]) .hero h1,
+:global([data-scene="on"]) .hero h1 {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero p {
+  max-width: min(25rem, 26vw);
+  font-size: var(--text-lead);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.hero a {
+  flex: none;
+  align-self: flex-end;
+  padding-block: 0.6rem;
+  font-size: var(--text-lead);
+  font-weight: 600;
+}
+
+.portrait {
+  position: absolute;
+  right: 24vw;
+  bottom: 0;
   width: auto;
-  height: 62svh;
-  margin-inline: auto;
+  height: 42svh;
+}
+
+/* A phone held sideways. */
+@media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+  .hero {
+    padding-top: 4.6rem;
+  }
+
+  .hero a {
+    align-self: flex-start;
+    padding-top: 0;
+  }
+
+  .hero p {
+    max-width: 29vw;
+    font-size: 0.95rem;
+  }
 }
 
 @media (max-aspect-ratio: 1/1) {
   .hero {
-    grid-template-rows: auto 1fr auto;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding-top: 4.5rem;
+    flex-direction: column;
+    padding-top: 5rem;
   }
 
-  .hero h1 {
-    align-self: start;
-    justify-content: center;
-    gap: 0.25em;
-    font-size: 12.4vw;
+  .hero p {
+    max-width: 24rem;
   }
 
-  .actions {
-    justify-self: start;
+  .hero a {
+    align-self: flex-start;
+  }
+
+  .portrait {
+    right: 0;
+    bottom: 13rem;
+    height: 40svh;
   }
 }

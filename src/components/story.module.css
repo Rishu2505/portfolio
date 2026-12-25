@@ -1,0 +1,109 @@
+.story {
+  position: relative;
+  overflow-x: clip;
+  min-height: 165svh;
+  /* Land where the camera has settled, not on the way there. */
+  scroll-margin-top: -32svh;
+  color: var(--ink);
+}
+
+.view {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 5rem var(--gutter) 3rem;
+}
+
+.story[data-flipped] .view {
+  justify-content: flex-end;
+}
+
+.words {
+  position: relative;
+  width: min(31rem, 35vw);
+}
+
+/* Mist drifts in from the side behind the words, so they read against any sky. */
+.view::before {
+  content: "";
+  position: absolute;
+  inset: 0 40% 0 0;
+  background: linear-gradient(90deg, rgb(var(--mist) / 0.5), rgb(var(--mist) / 0.36) 45%, rgb(var(--mist) / 0));
+  mask: linear-gradient(transparent, #000 30% 70%, transparent);
+}
+
+.story[data-flipped] .view::before {
+  inset: 0 0 0 40%;
+  rotate: 180deg;
+}
+
+.words > * + * {
+  margin-top: 0.95rem;
+}
+
+.words h2 + * {
+  margin-top: 1.5rem;
+}
+
+.still {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding-inline: 3vw;
+}
+
+.story[data-flipped] .still {
+  order: -1;
+}
+
+.still img {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .view,
+  .story[data-flipped] .view {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 44svh var(--gutter) 2rem;
+  }
+
+  .words {
+    width: auto;
+  }
+
+  .view::before,
+  .story[data-flipped] .view::before {
+    inset: 34svh 0 -8rem;
+    background: rgb(var(--mist) / 0.74);
+    mask: linear-gradient(transparent, #000 9rem calc(100% - 9rem), transparent);
+    rotate: none;
+  }
+
+  .words h2 + * {
+    margin-top: 1rem;
+  }
+
+  .words > * + * {
+    margin-top: 0.7rem;
+  }
+
+  .still {
+    position: absolute;
+    inset: 5rem var(--gutter) 60svh;
+    padding: 0;
+  }
+
+  .still img {
+    max-height: 100%;
+    width: auto;
+  }
+}

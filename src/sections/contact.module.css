@@ -1,4 +1,64 @@
+.contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  height: 100svh;
+  min-height: 38rem;
+  margin-top: 60svh;
+  padding: 5rem 0 0 var(--gutter);
+  color: var(--ink);
+}
+
+.words {
+  align-self: center;
+}
+
+.words > * + * {
+  margin-top: 1rem;
+}
+
+.words h2 {
+  font-size: clamp(3.4rem, 9vw, 10rem);
+}
+
+.lead {
+  font-size: var(--text-lead);
+}
+
 .email {
-  font-size: 1.3rem;
-  font-weight: 600;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.7vw, 2.7rem);
+  line-height: 1.3;
+}
+
+/* He stands in front of the ring, lit by the same sunrise. */
+.portrait {
+  justify-self: center;
+  width: auto;
+  height: min(66svh, 40vw);
+  filter: sepia(0.22) saturate(1.12) contrast(1.04);
+  mask: linear-gradient(#000 78%, transparent);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .contact {
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    height: auto;
+    min-height: 100svh;
+    padding-right: var(--gutter);
+  }
+
+  .portrait {
+    order: -1;
+    height: 38svh;
+  }
+
+  .words {
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 3rem var(--gutter) 2.5rem;
+    background: linear-gradient(transparent, rgb(var(--mist) / 0.6) 6rem);
+  }
 }

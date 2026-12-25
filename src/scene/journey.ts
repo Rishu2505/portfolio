@@ -3,8 +3,8 @@ import { smoothstep } from "./math";
 
 /**
  * Turns the scroll position into a place on the route: 0 is the first stop, 1
- * the second, and so on. The phone holds each pose while its section is
- * near the centre of the screen.
+ * the second, and so on. The camera lingers while a section is near the centre
+ * of the screen.
  */
 export function createJourney() {
   let centres: number[] = [];
@@ -29,7 +29,7 @@ export function createJourney() {
       if (next === 0) return 0;
       if (next === -1) return route.length - 1;
       const start = centres[next - 1];
-      return next - 1 + smoothstep(0.16, 0.84, (centre - start) / (centres[next] - start));
+      return next - 1 + smoothstep(0.1, 0.9, (centre - start) / (centres[next] - start));
     },
     dispose: () => observer.disconnect(),
   };

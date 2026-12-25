@@ -1,10 +1,11 @@
-import { Labels } from "@/components/labels";
 import { SiteHeader } from "@/components/site-header";
 import { Stage } from "@/components/stage";
 import { profile } from "@/content/profile";
 import { Career } from "@/sections/career";
 import { Contact } from "@/sections/contact";
+import { Earlier } from "@/sections/earlier";
 import { Hero } from "@/sections/hero";
+import { Skills } from "@/sections/skills";
 import { Work } from "@/sections/work";
 
 const person = {
@@ -23,12 +24,13 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <Stage />
-      <Labels />
       <SiteHeader />
       <main>
         <Hero />
         <Work />
+        <Earlier />
         <Career />
+        <Skills />
       </main>
       <Contact />
     </>

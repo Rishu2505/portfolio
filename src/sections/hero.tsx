@@ -3,22 +3,13 @@ import { profile } from "@/content/profile";
 import styles from "./hero.module.css";
 
 export function Hero() {
-  const [first, last] = profile.name.split(" ");
   return (
-    <section id="hero" data-stop="hero" className={styles.hero}>
-      <h1>
-        <span>{first}</span> <span>{last}</span>
-      </h1>
-      <p className={styles.intro}>{profile.intro}</p>
-      <div className={styles.actions}>
-        <a href="#strng" className={styles.button}>
-          See my work
-        </a>
-        <a href={`mailto:${profile.email}`} className={styles.button} data-quiet>
-          Email me
-        </a>
-      </div>
+    <section id="top" data-stop="top" data-tone="dark" className={styles.hero}>
+      {/* In 3D the name stands in the water instead. */}
+      <h1>{profile.name}</h1>
       <Image src="/portrait.png" alt={`Portrait of ${profile.name}`} width={380} height={423} className={`still ${styles.portrait}`} />
+      <p>{profile.intro}</p>
+      <a href="#strng">Start the day</a>
     </section>
   );
 }

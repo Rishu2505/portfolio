@@ -1,6 +1,8 @@
 # Mukesh Kumar, portfolio
 
-A real-time 3D phone that comes apart as you scroll. Each project sits beside the part it relates to, from the NFC coil to the processor. Built with Next.js, React and Three.js.
+A lake, and one day on it. Scrolling moves you across still water from first light to the next sunrise, and each project rises out of the lake as you reach it.
+
+Built with Next.js, React and Three.js. The sky, mountains, water and sculptures are all generated in code; there are no 3D model files.
 
 ## Run it
 
@@ -9,39 +11,25 @@ npm install
 npm run dev
 ```
 
-Before pushing, run `npm run lint`, `npm run typecheck` and `npm run build`.
+`npm run build` makes the production build, `npm run lint` checks the code.
 
-## Where things live
+## Where things are
 
 | Folder | What it holds |
 | --- | --- |
-| `src/content` | All the words, links and dates. Most updates only touch this folder. |
-| `src/sections` | The page sections, as plain HTML and CSS modules. |
-| `src/components` | The header and project index, the full-screen `StopSection`, the `Labels` drawn to parts of the phone, and the `Stage` that mounts the 3D scene. |
-| `src/scene` | The 3D scene. No React in here: `world.ts` runs it, `phone` builds the model, `poses.ts` directs it at every stop, and `theme.ts` sets each chapter's colours. |
-| `public/media` | Project clips (`.mp4`) and their posters (`.jpg`). |
+| `src/content` | Every word about projects, career and skills, and the order of the route. |
+| `src/sections` | The page, top to bottom. |
+| `src/components` | Header, the 3D stage, the project layout and the motion setting. |
+| `src/scene` | The lake: light, sky, water, camera and render loop. |
+| `src/scene/sculptures` | What stands in the water, one file each. |
 
-`src/content/route.ts` lists every stop in order. Each stop links a section (through `data-stop`) to a pose, so the page and the phone can't drift apart.
+## Changing it
 
-## Add a project
+- **Words:** edit `src/content`.
+- **A new project:** add it to `src/content/work.ts` and `src/content/route.ts`, then give it a place and a camera shot in `src/scene/shots.ts`.
+- **The time of day:** each shot names a moment from `src/scene/daylight.ts`, which sets the colours, sun, stars and clouds.
 
-1. Add an entry to `src/content/work.ts`. The section and the index link follow from it.
-2. Add a pose with the same `id` to `src/scene/poses.ts`: how the phone turns, how far it opens, and which part to frame.
+## Good to know
 
-To play footage on the phone's screen:
-
-1. Export a short, silent clip and a poster with the same name:
-
-   ```bash
-   ffmpeg -i recording.mp4 -t 10 -an -vf "scale=1120:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 29 -movflags +faststart public/media/my-app.mp4
-   ffmpeg -i public/media/my-app.mp4 -frames:v 1 -q:v 4 public/media/my-app.jpg
-   ```
-
-   Use `scale=480:-2` for a phone recording.
-
-2. List it under `clips` in the project's entry, with its width divided by its height as `aspect`.
-
-## Accessibility and fallbacks
-
-- "Pause motion" freezes the phone, and the system's reduced-motion setting does the same by default.
-- Without WebGL, projects with footage show a still image and the hero shows the photo. All text is ordinary HTML.
+- Clips play one at a time. Two videos at once make Chrome drop the page to 30 frames a second.
+- Pausing motion, or preferring reduced motion, holds everything still. The page also works without WebGL or JavaScript.
