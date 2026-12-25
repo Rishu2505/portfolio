@@ -1,0 +1,38 @@
+.skills {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 4rem clamp(3rem, 8vw, 8rem);
+  align-content: center;
+  min-height: 130svh;
+  padding: 8rem var(--gutter);
+}
+
+.skills h2 {
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.list {
+  display: grid;
+  gap: 1.35rem 2.5rem;
+  margin-top: 2rem;
+}
+
+.skills > :first-child .list {
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.list dt {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+@media (max-width: 47.99rem) {
+  .skills {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

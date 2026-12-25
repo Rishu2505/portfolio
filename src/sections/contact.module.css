@@ -1,0 +1,31 @@
+.contact {
+  position: relative;
+  z-index: 3;
+  height: 100svh;
+  min-height: 34rem;
+  padding: clamp(5.5rem, 13svh, 9rem) var(--gutter) 2rem;
+  color: var(--ink-on-sky);
+}
+
+.heading {
+  max-width: 11ch;
+  font-size: clamp(3rem, 8.6vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.details {
+  max-width: 27rem;
+  margin-top: clamp(1.25rem, 3svh, 2rem);
+}
+
+.details > * + * {
+  margin-top: 0.9rem;
+}
+
+.email {
+  display: inline-block;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-weight: 600;
+}

@@ -1,0 +1,60 @@
+.about {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 40rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  min-height: 130svh;
+  padding: 8rem var(--gutter);
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 52% 0;
+  /* Two peaks, matching the mark in the header. */
+  clip-path: polygon(0 26%, 27% 4%, 50% 17%, 76% 0, 100% 21%, 100% 100%, 0 100%);
+}
+
+.lead {
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.text > p {
+  max-width: 34rem;
+  margin-top: 1.25rem;
+}
+
+.recognition {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.recognition strong,
+.recognition span {
+  display: block;
+}
+
+.recognition strong {
+  font-size: 1.2rem;
+  color: var(--marigold);
+}
+
+@media (max-width: 47.99rem) {
+  .about {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .portrait {
+    width: 62%;
+  }
+}
