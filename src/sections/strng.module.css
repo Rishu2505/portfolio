@@ -1,0 +1,158 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 9rem) var(--gutter);
+  background: var(--red);
+  color: var(--white);
+}
+
+.backdrop {
+  position: absolute;
+  top: -22vw;
+  right: -22vw;
+  width: 80vw;
+  animation: turn 120s linear infinite;
+  animation-play-state: var(--ambient);
+}
+
+.section > header,
+.grid {
+  position: relative;
+}
+
+.section > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.section > header > div {
+  max-width: 28rem;
+}
+
+.section h2 {
+  font-size: clamp(5rem, 21vw, 20rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.role {
+  grid-column: span 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.peacock {
+  width: min(18rem, 90%);
+  margin: 0 auto;
+}
+
+.data {
+  grid-column: span 7;
+}
+
+.platform {
+  grid-column: span 7;
+}
+
+.gauges {
+  grid-column: span 5;
+  display: grid;
+  gap: 1rem;
+  align-content: space-around;
+}
+
+.gauges figure {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) 1fr;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.gauges circle {
+  fill: var(--marigold);
+}
+
+.gauges strong {
+  display: block;
+  color: var(--marigold);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.dial,
+.level {
+  fill: none;
+  stroke: #4a3d37;
+  stroke-width: 18;
+}
+
+.level {
+  stroke: var(--red);
+}
+
+.needle {
+  stroke: var(--white);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transform-origin: 100px 112px;
+}
+
+.stores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.lotus {
+  display: block;
+  position: relative;
+  width: 9rem;
+  margin: 3rem auto 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .needle {
+      animation: sweep linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+
+    .level {
+      animation: fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    rotate: 0deg;
+  }
+}
+
+@keyframes fill {
+  from {
+    stroke-dasharray: 0 1;
+  }
+}
+
+@media (max-width: 60rem) {
+  .grid > * {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,102 @@
+.section {
+  position: relative;
+  padding: clamp(5rem, 9vw, 8rem) var(--gutter) clamp(4rem, 9vw, 8rem);
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+}
+
+.lights {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  border-top: 4px solid #4a3d37;
+}
+
+.lights i {
+  flex: none;
+  width: 1.1rem;
+  height: 1.5rem;
+  border-radius: 40% 40% 50% 50%;
+  background: var(--marigold);
+  animation: glow 1.6s steps(1) infinite;
+  animation-play-state: var(--ambient);
+}
+
+.lights i:nth-child(3n + 1) {
+  background: #ff5a9f;
+  animation-delay: -0.53s;
+}
+
+.lights i:nth-child(3n + 2) {
+  background: var(--sky);
+  animation-delay: -1.06s;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  66% {
+    opacity: 0.3;
+  }
+}
+
+.section > header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2vw;
+}
+
+.section > header + p {
+  margin-top: 1.5rem;
+}
+
+.section > header svg {
+  flex: none;
+  width: clamp(3.5rem, 11vw, 11rem);
+}
+
+.section h2 {
+  font-size: clamp(3rem, 9.5vw, 9.5rem);
+}
+
+.section dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  gap: 0 4rem;
+  max-width: 76rem;
+  margin: 3rem auto 0;
+  text-align: left;
+}
+
+.section dl div {
+  padding-block: 1.1rem;
+  border-bottom: 4px dotted var(--marigold);
+}
+
+.section dt {
+  color: var(--marigold);
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.section dd {
+  font-size: 1.15rem;
+}
+
+@media (max-width: 40rem) {
+  .section > header + p {
+  margin-top: 1.5rem;
+}
+
+.section > header svg {
+    display: none;
+  }
+}

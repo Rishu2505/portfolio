@@ -1,10 +1,17 @@
+/* Signwriter's enamels. The same colours are used by the 3D truck, in art/motifs. */
 :root {
-  /* The 3D scene moves these as the visitor scrolls. */
-  --ground: #dbe3e6;
-  --ink: #10191d;
+  --red: #c81e17;
+  --marigold: #ffb400;
+  --green: #00713f;
+  --blue: #0059a8;
+  --sky: #54c0ee;
+  --pink: #d9176f;
+  --white: #fffdf8;
+  --black: #17120f;
 
-  --gutter: clamp(1.25rem, 4vw, 4rem);
-  --text-lead: clamp(1.15rem, 1.5vw, 1.45rem);
+  --ambient: running;
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+  --text-lead: clamp(1.2rem, 1.6vw, 1.5rem);
 }
 
 *,
@@ -31,88 +38,264 @@ ul {
 }
 
 html {
-  background: var(--ground);
+  scroll-padding-top: 5rem;
+  background: var(--marigold);
 }
 
 body {
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 350;
-  line-height: 1.5;
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
-h2 {
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1;
+}
+
+h3 {
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
 }
 
 a {
   color: inherit;
   text-underline-offset: 0.2em;
-  text-decoration-thickness: 0.08em;
-}
-
-a:hover {
-  text-decoration-thickness: 0.16em;
+  text-decoration-thickness: 0.1em;
 }
 
 :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
+  outline: 4px solid currentColor;
+  outline-offset: 5px;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+/* Hand-painted lettering with a solid shade. */
+.lettering {
+  --shade: var(--red);
+
+  color: var(--white);
+  line-height: 0.92;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.05em var(--black);
+  text-shadow:
+    0.015em 0.015em 0 var(--shade),
+    0.03em 0.03em 0 var(--shade),
+    0.045em 0.045em 0 var(--shade),
+    0.06em 0.06em 0 var(--shade),
+    0.075em 0.075em 0 var(--shade),
+    0.09em 0.09em 0 var(--black),
+    0.105em 0.105em 0 var(--black);
+  text-wrap: balance;
+}
+
+section[id="strng"] .lettering,
+footer .lettering,
+#driver .lettering {
+  --shade: var(--blue);
+
+  color: var(--marigold);
+}
+
+/* A painted panel: scooped corners and three rules of colour. */
+.panel {
+  --scoop: clamp(1.1rem, 2.2vw, 1.9rem);
+  --field: var(--red);
+  --rule: var(--marigold);
+
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(1.75rem, 3.4vw, 3.25rem);
+  background: var(--black);
+  color: var(--white);
+}
+
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  background: var(--rule);
+}
+
+.panel::after {
+  inset: 12px;
+  background: var(--field);
+}
+
+.panel,
+.panel::before,
+.panel::after {
+  mask:
+    radial-gradient(circle at 0 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px)) 0 0,
+    radial-gradient(circle at 100% 0, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px)) 100% 0,
+    radial-gradient(circle at 0 100%, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px)) 0 100%,
+    radial-gradient(circle at 100% 100%, #0000 var(--scoop), #000 calc(var(--scoop) + 0.5px)) 100% 100%;
+  mask-size: 51% 51%;
+  mask-repeat: no-repeat;
+}
+
+.panel > * + * {
+  margin-top: 0.8rem;
+}
+
+.panel[data-colour="marigold"] {
+  --field: var(--marigold);
+  --rule: var(--red);
+
+  color: var(--black);
+}
+
+.panel[data-colour="green"] {
+  --field: var(--green);
+}
+
+.panel[data-colour="blue"] {
+  --field: var(--blue);
+}
+
+.panel[data-colour="pink"] {
+  --field: var(--pink);
+}
+
+.panel[data-colour="black"] {
+  --field: var(--black);
+}
+
+.badge {
+  width: fit-content;
+  padding: 0.45rem 0.9rem;
+  background: var(--white);
+  color: var(--black);
+  font-size: 1.15rem;
+  font-weight: 800;
+  outline: 3px solid var(--black);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.3rem;
+  border: 4px solid var(--black);
+  border-radius: 0;
+  background: var(--white);
+  box-shadow: 0.3rem 0.3rem 0 var(--black);
+  color: var(--black);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+
+.button:hover {
+  background: var(--marigold);
+}
+
+.button:active {
+  translate: 0.2rem 0.2rem;
+  box-shadow: 0.1rem 0.1rem 0 var(--black);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.1rem 1.5rem;
+  gap: 0 1.5rem;
 }
 
 .links a {
   display: inline-block;
   padding-block: 0.5rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Still pictures, for when the 3D scene can't run. */
-.still {
+.clip {
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.clip > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clip video {
   position: absolute;
-  top: 14svh;
-  right: var(--gutter);
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-end;
-  width: 48vw;
-  object-fit: contain;
+  inset: 0;
 }
 
-.still img {
-  flex: 0 1 auto;
-  min-width: 0;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 55svh;
+.shake {
+  display: inline-block;
+  animation: shake 0.9s;
 }
 
-[data-scene="loading"] .still,
-[data-scene="on"] .still {
-  display: none;
-}
-
-@media (max-aspect-ratio: 1/1) {
-  .still {
-    top: 5rem;
-    left: var(--gutter);
-    width: auto;
-    height: 38svh;
-    justify-content: flex-start;
+@keyframes shake {
+  0%,
+  100% {
+    rotate: 0deg;
   }
 
-  .still img {
-    max-height: 100%;
+  15%,
+  45%,
+  75% {
+    rotate: -7deg;
+  }
+
+  30%,
+  60%,
+  90% {
+    rotate: 7deg;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -9deg;
+  }
+
+  to {
+    rotate: 9deg;
+  }
+}
+
+/* Pausing stops whatever moves by itself, but not the reply to a press. */
+[data-motion="off"] {
+  --ambient: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

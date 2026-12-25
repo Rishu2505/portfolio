@@ -1,0 +1,136 @@
+.section {
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter) 0;
+  background: var(--sky);
+  color: var(--black);
+}
+
+.section h2 {
+  font-size: clamp(3.4rem, 11vw, 11rem);
+}
+
+.journey {
+  --road: clamp(5rem, 14vw, 12rem);
+
+  position: relative;
+  margin-top: 3rem;
+}
+
+.road {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: var(--road);
+  margin-left: calc(var(--road) / -2);
+  border-inline: 6px solid var(--white);
+  background: repeating-linear-gradient(var(--white) 0 3rem, #0000 3rem 6rem) 50% 0 / 6px 100% no-repeat #3a3335;
+  outline: 5px solid var(--black);
+}
+
+/* It holds its place on screen while the road goes by underneath. */
+.truck {
+  position: sticky;
+  top: 42svh;
+  display: block;
+  width: 118%;
+  margin: 1rem -9%;
+  rotate: 180deg;
+}
+
+.journey ol {
+  position: relative;
+  padding-block: 4rem 6rem;
+  list-style: none;
+}
+
+.journey li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: calc(var(--road) + 3rem);
+  min-height: 24rem;
+}
+
+.journey li:nth-child(even) .stone {
+  order: 2;
+  justify-self: start;
+}
+
+.stone {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 13rem;
+  height: 15rem;
+  border: 5px solid var(--black);
+  border-radius: 6.5rem 6.5rem 0 0;
+  background: linear-gradient(var(--marigold) 45%, var(--black) 45% 47%, var(--white) 47%);
+  text-align: center;
+}
+
+.stone span {
+  display: grid;
+  place-items: center;
+  height: 45%;
+  padding: 1.6rem 1rem 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stone b {
+  display: grid;
+  place-items: center;
+  height: 55%;
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 400;
+}
+
+.sign {
+  max-width: 27rem;
+  padding: 1.5rem;
+  border: 5px solid var(--black);
+  background: var(--green);
+  color: var(--white);
+  outline: 4px solid var(--white);
+  outline-offset: -13px;
+}
+
+.sign > * + * {
+  margin-top: 0.4rem;
+}
+
+.sign h3 {
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+}
+
+.journey li:nth-child(even) .sign {
+  justify-self: end;
+}
+
+@media (max-width: 60rem) {
+  .journey {
+    --road: 4.5rem;
+  }
+
+  .road {
+    left: 0;
+    margin-left: 0;
+  }
+
+  .journey li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+    margin-left: calc(var(--road) + 1.75rem);
+    padding-block: 1.25rem;
+  }
+
+  .stone {
+    display: none;
+  }
+
+  .journey li:nth-child(even) .sign {
+    justify-self: start;
+  }
+}

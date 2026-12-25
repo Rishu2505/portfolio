@@ -1,6 +1,8 @@
 # Mukesh Kumar, portfolio
 
-A real-time 3D phone that comes apart as you scroll. Each project sits beside the part it relates to, from the NFC coil to the processor. Built with Next.js, React and Three.js.
+A portfolio painted like an Indian goods truck. Scrolling walks you around a 3D truck and in through its back doors; the projects are the cargo, and most sections have something to press.
+
+Built with Next.js, React and Three.js. No animation or UI libraries.
 
 ## Run it
 
@@ -9,39 +11,22 @@ npm install
 npm run dev
 ```
 
-Before pushing, run `npm run lint`, `npm run typecheck` and `npm run build`.
+`npm run build` makes the production build, `npm run lint` checks the code.
 
-## Where things live
+## Where things are
 
 | Folder | What it holds |
 | --- | --- |
-| `src/content` | All the words, links and dates. Most updates only touch this folder. |
-| `src/sections` | The page sections, as plain HTML and CSS modules. |
-| `src/components` | The header and project index, the full-screen `StopSection`, the `Labels` drawn to parts of the phone, and the `Stage` that mounts the 3D scene. |
-| `src/scene` | The 3D scene. No React in here: `world.ts` runs it, `phone` builds the model, `poses.ts` directs it at every stop, and `theme.ts` sets each chapter's colours. |
-| `public/media` | Project clips (`.mp4`) and their posters (`.jpg`). |
+| `src/content` | Every word about projects, career and skills. Edit here first. |
+| `src/sections` | The page, top to bottom, one file per section. |
+| `src/toys` | The small interactive demos inside the project panels. |
+| `src/art` | Truck-art motifs as vector shapes, shared by the page and the 3D truck. |
+| `src/scene` | The 3D ride: truck, painted textures, landscape, light and camera. |
+| `src/components` | Header, horn, video clips, links and the motion setting. |
 
-`src/content/route.ts` lists every stop in order. Each stop links a section (through `data-stop`) to a pose, so the page and the phone can't drift apart.
+## Good to know
 
-## Add a project
-
-1. Add an entry to `src/content/work.ts`. The section and the index link follow from it.
-2. Add a pose with the same `id` to `src/scene/poses.ts`: how the phone turns, how far it opens, and which part to frame.
-
-To play footage on the phone's screen:
-
-1. Export a short, silent clip and a poster with the same name:
-
-   ```bash
-   ffmpeg -i recording.mp4 -t 10 -an -vf "scale=1120:-2,fps=30" -c:v libx264 -pix_fmt yuv420p -crf 29 -movflags +faststart public/media/my-app.mp4
-   ffmpeg -i public/media/my-app.mp4 -frames:v 1 -q:v 4 public/media/my-app.jpg
-   ```
-
-   Use `scale=480:-2` for a phone recording.
-
-2. List it under `clips` in the project's entry, with its width divided by its height as `aspect`.
-
-## Accessibility and fallbacks
-
-- "Pause motion" freezes the phone, and the system's reduced-motion setting does the same by default.
-- Without WebGL, projects with footage show a still image and the hero shows the photo. All text is ordinary HTML.
+- To add a project, add it to a list in `src/content/work.ts`. A new venture also needs a toy in `src/sections/ventures.tsx`, a new client a colour in `src/sections/clients.tsx`, and earlier work a matchbox picture in `src/art/motifs.ts`.
+- The toys use made-up data. They show an idea, not the real product.
+- Clips play one at a time. Two videos at once make Chrome drop the page to 30 frames a second.
+- Pausing motion, or preferring reduced motion, stops everything that moves by itself. Without WebGL the opening becomes a still picture.

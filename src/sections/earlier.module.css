@@ -1,0 +1,74 @@
+.section {
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+  background: var(--green);
+  color: var(--white);
+}
+
+.section h2 {
+  font-size: clamp(3.4rem, 11vw, 11rem);
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 3.5rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.boxes li > * + * {
+  margin-top: 0.6rem;
+}
+
+.boxes h3 {
+  margin-top: 1.25rem;
+  font-size: 2rem;
+}
+
+/* A matchbox: the tray slides out of its sleeve. */
+.box {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  filter: drop-shadow(0.5rem 0.6rem 0 rgb(0 0 0 / 0.35));
+}
+
+.sleeve,
+.tray {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sleeve {
+  transition: translate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.tray {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-end;
+  padding: 5% 4%;
+  border: 6px solid var(--black);
+  background: #0a4f9c;
+  transition: translate 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.tray i {
+  width: 4%;
+  height: 90%;
+  background: linear-gradient(var(--red) 18%, #f1cf94 18%);
+  border-radius: 40% 40% 0 0;
+}
+
+.boxes li:hover .sleeve {
+  translate: 0 14%;
+}
+
+.boxes li:hover .tray {
+  translate: 0 -16%;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 27px;
+}

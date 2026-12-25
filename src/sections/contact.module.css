@@ -1,4 +1,134 @@
-.email {
-  font-size: 1.3rem;
-  font-weight: 600;
+.section {
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+}
+
+.tailgate {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 46rem) 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+}
+
+.left,
+.right {
+  grid-row: 1;
+  width: min(100%, 22rem);
+}
+
+.right {
+  grid-column: 3;
+  scale: -1 1;
+}
+
+.eye {
+  position: absolute;
+  top: 2rem;
+  left: var(--gutter);
+  width: clamp(3.5rem, 7vw, 7rem);
+}
+
+.eye + .eye {
+  right: var(--gutter);
+  left: auto;
+}
+
+.words {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 100%;
+}
+
+.words > * + * {
+  margin-top: 1.4rem;
+}
+
+.words h2 {
+  font-size: clamp(4rem, 12vw, 12rem);
+}
+
+/* Commercial vehicles in India carry black letters on yellow. */
+.plate {
+  display: block;
+  padding: 0.7em 0.8em;
+  border: 5px solid var(--black);
+  border-radius: 0.6rem;
+  background: var(--marigold);
+  box-shadow: 0 0 0 5px var(--white);
+  color: var(--black);
+  font-size: clamp(1.05rem, 4.4vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.plate:hover {
+  text-decoration: underline;
+}
+
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.bumper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem var(--gutter);
+  border-top: 5px solid var(--black);
+  background: repeating-linear-gradient(-45deg, var(--black) 0 2rem, var(--marigold) 2rem 4rem);
+}
+
+.bumper svg {
+  width: 5rem;
+  flex: none;
+}
+
+.bumper p {
+  padding: 0.6rem 1.4rem;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 700;
+  outline: 4px solid var(--black);
+}
+
+.bumper [lang="hi"] {
+  display: block;
+  font-family: var(--font-hindi);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+@media (max-width: 60rem) {
+  .tailgate {
+    grid-template-columns: 1fr 1fr;
+    padding-top: 7rem;
+  }
+
+  .words {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .left,
+  .right {
+    grid-row: 2;
+    grid-column: auto;
+    max-width: 11rem;
+  }
+
+  .bumper svg {
+    display: none;
+  }
 }

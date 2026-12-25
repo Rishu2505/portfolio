@@ -1,11 +1,15 @@
-import { Labels } from "@/components/labels";
+import { Frieze } from "@/art/frieze";
 import { SiteHeader } from "@/components/site-header";
-import { Stage } from "@/components/stage";
 import { profile } from "@/content/profile";
-import { Career } from "@/sections/career";
+import { Clients } from "@/sections/clients";
 import { Contact } from "@/sections/contact";
-import { Hero } from "@/sections/hero";
-import { Work } from "@/sections/work";
+import { Driver } from "@/sections/driver";
+import { Earlier } from "@/sections/earlier";
+import { Menu } from "@/sections/menu";
+import { Ride } from "@/sections/ride";
+import { Road } from "@/sections/road";
+import { Strng } from "@/sections/strng";
+import { Ventures } from "@/sections/ventures";
 
 const person = {
   "@context": "https://schema.org",
@@ -22,13 +26,23 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-      <Stage />
-      <Labels />
       <SiteHeader />
       <main>
-        <Hero />
-        <Work />
-        <Career />
+        <Ride />
+        <Frieze pattern="flowers" />
+        <Strng />
+        <Frieze pattern="lotus" />
+        <Clients />
+        <Frieze pattern="diamonds" />
+        <Ventures />
+        <Frieze pattern="flowers" />
+        <Earlier />
+        <Frieze pattern="lotus" />
+        <Driver />
+        <Frieze pattern="diamonds" />
+        <Road />
+        <Menu />
+        <Frieze pattern="flowers" />
       </main>
       <Contact />
     </>

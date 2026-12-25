@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-/** Softboxes around the phone, baked into the reflections every material uses. */
+/** Softboxes around the truck, baked into the reflections every material uses. */
 export function createStudio(renderer: THREE.WebGLRenderer) {
   const room = new THREE.Scene();
   room.background = new THREE.Color("#8d989d");
@@ -22,13 +22,13 @@ export function createStudio(renderer: THREE.WebGLRenderer) {
   const environment = generator.fromScene(room, 0.03).texture;
   generator.dispose();
 
-  const sun = new THREE.DirectionalLight("#fff", 2.2);
-  sun.position.set(-3.5, 6, 7);
+  const sun = new THREE.DirectionalLight("#fff3d6", 2.6);
+  sun.position.set(6, 12, 9);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.radius = 5;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.02;
-  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 20 });
+  Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 });
   return { environment, sun };
 }

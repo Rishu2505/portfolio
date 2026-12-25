@@ -5,15 +5,11 @@ export type Clip = {
   aspect: number;
 };
 
-export type Chapter = "intro" | "strng" | "client" | "own" | "earlier" | "career" | "contact";
-
-/** One screen of the site. How the phone is posed for it is set in scene/poses. */
-export type Stop = {
+export type Project = {
   id: string;
-  chapter: Chapter;
   title: string;
   /** Who it was for and when. */
-  context?: string;
+  context: string;
   summary?: string;
   points?: readonly string[];
   result?: string;
