@@ -3,7 +3,7 @@ import { smoothstep } from "./math";
 
 /**
  * Turns the scroll position into a place on the route: 0 is the first stop, 1
- * the second, and so on. The swarm holds each shape while its section is
+ * the second, and so on. The phone holds each pose while its section is
  * near the centre of the screen.
  */
 export function createJourney() {

@@ -1,11 +1,10 @@
 :root {
   /* The 3D scene moves these as the visitor scrolls. */
-  --ground: #1628e0;
-  --ink: #fff;
-  --spark: #8fe3ff;
+  --ground: #dbe3e6;
+  --ink: #10191d;
 
   --gutter: clamp(1.25rem, 4vw, 4rem);
-  --text-lead: clamp(1.25rem, 1.75vw, 1.6rem);
+  --text-lead: clamp(1.15rem, 1.5vw, 1.45rem);
 }
 
 *,
@@ -37,10 +36,18 @@ html {
 
 body {
   color: var(--ink);
-  font-family: var(--font-text);
-  font-size: 1.0625rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  font-weight: 350;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 a {

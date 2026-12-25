@@ -1,19 +1,17 @@
 import Image from "next/image";
+import { isFlipped } from "@/content/route";
 import type { Stop } from "@/content/stops";
-import { FitTitle } from "./fit-title";
 import styles from "./stop-section.module.css";
 
-type StopSectionProps = Omit<Stop, "chapter" | "shape"> & { as?: "h1" | "h2"; children?: React.ReactNode };
+type StopSectionProps = Stop & { children?: React.ReactNode };
 
-/** One screen: a title along the bottom, the story beside whatever the swarm is showing. */
-export function StopSection({ id, as, title, context, summary, points, result, links, clips, children }: StopSectionProps) {
+/** One screen: the story of a project beside the part of the phone it uses. */
+export function StopSection({ id, chapter, title, context, summary, points, result, links, clips, children }: StopSectionProps) {
   return (
-    <section id={id} data-stop={id} className={styles.stop}>
+    <section id={id} data-stop={id} className={styles.stop} data-flipped={isFlipped(chapter) || undefined}>
       <div className={styles.pin}>
-        <div className={styles.title}>
-          <FitTitle as={as}>{title}</FitTitle>
-        </div>
         <div className={styles.story}>
+          <h2>{title}</h2>
           {context && <p className={styles.context}>{context}</p>}
           {summary && <p className={styles.summary}>{summary}</p>}
           {points?.map((point) => <p key={point}>{point}</p>)}

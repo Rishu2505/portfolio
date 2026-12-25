@@ -15,7 +15,7 @@ export function Career() {
                 <p className={styles.title}>{title}</p>
                 <p>{note}</p>
               </div>
-              <p className={styles.period}>{period}</p>
+              <p>{period}</p>
             </li>
           ))}
         </ol>

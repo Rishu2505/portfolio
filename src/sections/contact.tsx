@@ -7,6 +7,7 @@ export function Contact() {
     <footer>
       <StopSection
         id="contact"
+        chapter="contact"
         title="Let’s talk"
         summary="Tell me what you’re building and where you’re stuck."
       >

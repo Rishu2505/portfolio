@@ -5,7 +5,7 @@ import type { World } from "@/scene/world";
 import { useMotion } from "./motion-store";
 import styles from "./stage.module.css";
 
-/** The particle swarm, fixed behind the page content. */
+/** The 3D phone, fixed behind the page content. */
 export function Stage() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const world = useRef<World | null>(null);

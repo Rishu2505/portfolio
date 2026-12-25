@@ -1,3 +1,4 @@
+import { Labels } from "@/components/labels";
 import { SiteHeader } from "@/components/site-header";
 import { Stage } from "@/components/stage";
 import { profile } from "@/content/profile";
@@ -22,6 +23,7 @@ export default function Page() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       <Stage />
+      <Labels />
       <SiteHeader />
       <main>
         <Hero />

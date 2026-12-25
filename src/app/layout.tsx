@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Hanken_Grotesk } from "next/font/google";
+import { Geologica } from "next/font/google";
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
-const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" });
+const geologica = Geologica({ subsets: ["latin"] });
 
 const title = `${profile.name}, ${profile.role.toLowerCase()}`;
 
@@ -18,11 +17,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: profile.description },
 };
 
-export const viewport: Viewport = { themeColor: "#1628e0" };
+export const viewport: Viewport = { themeColor: "#dbe3e6" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang="en" className={geologica.className} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

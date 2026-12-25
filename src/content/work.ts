@@ -4,7 +4,6 @@ export const strng: readonly Stop[] = [
   {
     id: "strng",
     chapter: "strng",
-    shape: "dumbbell",
     title: "STRNG",
     context: "Full-stack engineer, January 2026 to present",
     summary: "An AI-personalised fitness platform with a community of more than 14 million.",
@@ -17,7 +16,6 @@ export const strng: readonly Stop[] = [
   {
     id: "strng-data",
     chapter: "strng",
-    shape: "rings",
     title: "Never lose a set",
     context: "Three data systems working as one",
     summary: "If the phone kills the app halfway through a workout, the workout is still there.",
@@ -30,7 +28,6 @@ export const strng: readonly Stop[] = [
   {
     id: "strng-platform",
     chapter: "strng",
-    shape: "layers",
     title: "One clean launch",
     context: "Start-up, web and tooling",
     summary: "The app starts through seven nested providers, from sign-in to payments to health data. I fixed the crashes and flashes between them.",
@@ -46,7 +43,6 @@ export const client: readonly Stop[] = [
   {
     id: "easyed",
     chapter: "client",
-    shape: "display",
     title: "EasyEd",
     context: "Education, with micro1",
     summary: "Short video lessons, in a feed built around the subjects each student picks.",
@@ -58,7 +54,6 @@ export const client: readonly Stop[] = [
   {
     id: "spontaneous",
     chapter: "client",
-    shape: "display",
     title: "Spontaneous",
     context: "Social planning, with micro1",
     summary: "A daily invite that gets you and your friends out of the house.",
@@ -73,7 +68,6 @@ export const client: readonly Stop[] = [
   {
     id: "force-for-good",
     chapter: "client",
-    shape: "display",
     title: "Force For Good",
     context: "Charity and social impact, Singapore",
     summary: "Fundraising software for charities and the companies that back them.",
@@ -85,7 +79,6 @@ export const client: readonly Stop[] = [
   {
     id: "agrim",
     chapter: "client",
-    shape: "display",
     title: "Agrim",
     context: "Agriculture, with Applify",
     summary: "One of India’s largest B2B marketplaces for farm supplies, with more than 60,000 products.",
@@ -103,7 +96,6 @@ export const own: readonly Stop[] = [
   {
     id: "tapkro",
     chapter: "own",
-    shape: "pin",
     title: "TapKro",
     context: "Founder and system architect, 2024 to present",
     summary: "A local delivery platform for Himachal Pradesh: eight apps sharing one codebase.",
@@ -115,7 +107,6 @@ export const own: readonly Stop[] = [
   {
     id: "tryon-ugc",
     chapter: "own",
-    shape: "shirt",
     title: "TryOn UGC",
     context: "Founder and architect, 2025 to present",
     summary: "Virtual try-on and video ads for fashion and beauty brands.",
@@ -127,7 +118,6 @@ export const own: readonly Stop[] = [
   {
     id: "pca-dictation",
     chapter: "own",
-    shape: "towers",
     title: "PCA Dictation Agent",
     context: "Contract for Caisson Ventures, late 2025",
     summary: "Field engineers describe a building out loud and get a finished property report.",
@@ -139,7 +129,6 @@ export const own: readonly Stop[] = [
   {
     id: "genio",
     chapter: "own",
-    shape: "cap",
     title: "Genio",
     context: "Contract, late 2025",
     summary: "An AI tutor with separate experiences for parents, teachers and school admins.",
@@ -148,7 +137,6 @@ export const own: readonly Stop[] = [
   {
     id: "video-engine",
     chapter: "own",
-    shape: "play",
     title: "Video Engine",
     context: "Contract and R&D, late 2025",
     summary: "Goes from an idea to a published short video, with a person approving each one.",
@@ -160,7 +148,6 @@ export const earlier: readonly Stop[] = [
   {
     id: "lukoil",
     chapter: "earlier",
-    shape: "drop",
     title: "Lukoil",
     context: "Energy, with Applify",
     summary: "PCI-DSS compliant fuel payments, a station locator and a loyalty programme. I was the sole mobile engineer.",
@@ -169,7 +156,6 @@ export const earlier: readonly Stop[] = [
   {
     id: "dealsmart",
     chapter: "earlier",
-    shape: "bag",
     title: "DealSmart",
     context: "Shopping, with Applify",
     summary: "A store with many sellers. I led the mobile work from the first build to the App Store.",
@@ -177,7 +163,6 @@ export const earlier: readonly Stop[] = [
   {
     id: "fleet-sweat",
     chapter: "earlier",
-    shape: "pulse",
     title: "Fleet Sweat",
     context: "Social fitness, with Applify",
     summary: "Group challenges with live activity feeds. I was lead mobile engineer.",
@@ -185,7 +170,6 @@ export const earlier: readonly Stop[] = [
   {
     id: "meetn",
     chapter: "earlier",
-    shape: "camera",
     title: "Meetn",
     context: "Video calling, with Capanicus",
     summary: "The company’s first production video calls, on WebRTC and Jitsi, with quality that adapts to the connection.",
@@ -194,7 +178,6 @@ export const earlier: readonly Stop[] = [
   {
     id: "liecoin",
     chapter: "earlier",
-    shape: "coin",
     title: "Liecoin",
     context: "Fintech, with Capanicus",
     summary: "Tap-to-pay with hardware-level encryption over NFC.",
@@ -203,7 +186,6 @@ export const earlier: readonly Stop[] = [
   {
     id: "anova-golf",
     chapter: "earlier",
-    shape: "golf",
     title: "Anova Golf",
     context: "Sport, with Capanicus",
     summary: "Swing analytics drawn as detailed SVG charts, used by Tour-level athletes.",
@@ -213,7 +195,6 @@ export const earlier: readonly Stop[] = [
 export const openSource: Stop = {
   id: "open-source",
   chapter: "client",
-  shape: "phones",
   title: "Open source",
   context: "React Native builds you can read and run yourself",
   links: [

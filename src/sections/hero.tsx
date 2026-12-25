@@ -1,11 +1,15 @@
 import Image from "next/image";
-import { StopSection } from "@/components/stop-section";
 import { profile } from "@/content/profile";
 import styles from "./hero.module.css";
 
 export function Hero() {
+  const [first, last] = profile.name.split(" ");
   return (
-    <StopSection id="hero" as="h1" title={profile.name} summary={profile.intro}>
+    <section id="hero" data-stop="hero" className={styles.hero}>
+      <h1>
+        <span>{first}</span> <span>{last}</span>
+      </h1>
+      <p className={styles.intro}>{profile.intro}</p>
       <div className={styles.actions}>
         <a href="#strng" className={styles.button}>
           See my work
@@ -15,6 +19,6 @@ export function Hero() {
         </a>
       </div>
       <Image src="/portrait.png" alt={`Portrait of ${profile.name}`} width={380} height={423} className={`still ${styles.portrait}`} />
-    </StopSection>
+    </section>
   );
 }

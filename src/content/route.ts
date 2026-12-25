@@ -8,13 +8,16 @@ export const groups = [
   { id: "earlier-chapter", title: "Earlier work", stops: earlier },
 ] as const satisfies readonly { id: string; title: string; stops: readonly Stop[] }[];
 
-type Place = Pick<Stop, "id" | "chapter" | "shape" | "clips">;
+type Place = Pick<Stop, "id" | "chapter" | "title" | "clips">;
 
-/** Every place the swarm visits, in page order. Matches the data-stop attributes. */
+/** Every stop in page order. Matches the data-stop attributes. */
 export const route: readonly Place[] = [
-  { id: "hero", chapter: "intro", shape: "portrait" },
+  { id: "hero", chapter: "intro", title: "Hello" },
   ...groups.flatMap(({ stops }): readonly Stop[] => stops),
-  { id: "career", chapter: "career", shape: "helix" },
-  { id: "skills", chapter: "career", shape: "network" },
-  { id: "contact", chapter: "contact", shape: "plane" },
+  { id: "career", chapter: "career", title: "Ten years" },
+  { id: "skills", chapter: "career", title: "Skills" },
+  { id: "contact", chapter: "contact", title: "Say hi" },
 ];
+
+/** These chapters put the words on the right and the phone on the left. */
+export const isFlipped = (chapter: Stop["chapter"]) => chapter === "own";

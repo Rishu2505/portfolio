@@ -2,32 +2,30 @@ import * as THREE from "three";
 import type { Chapter } from "@/content/stops";
 import { route } from "@/content/route";
 
-/** One colour field per chapter, with the text and particle colours that sit on it. */
-const themes: Record<Chapter, { ground: string; ink: string; spark: string }> = {
-  intro: { ground: "#1628e0", ink: "#ffffff", spark: "#8fe3ff" },
-  strng: { ground: "#c8301a", ink: "#ffffff", spark: "#ffc9a3" },
-  client: { ground: "#00594f", ink: "#ffffff", spark: "#8dffd0" },
-  own: { ground: "#4b1290", ink: "#ffffff", spark: "#ffb3e6" },
-  earlier: { ground: "#0b2a4f", ink: "#ffffff", spark: "#ffd36b" },
-  career: { ground: "#1628e0", ink: "#ffffff", spark: "#8fe3ff" },
-  contact: { ground: "#d9e4ff", ink: "#0a1470", spark: "#1628e0" },
+/** Backdrop and text colour for each chapter, and the title card on the phone's screen. */
+export const themes: Record<Chapter, { ground: string; ink: string; card: [ground: string, ink: string] }> = {
+  intro: { ground: "#dbe3e6", ink: "#10191d", card: ["#ffc52e", "#10191d"] },
+  strng: { ground: "#dbe3e6", ink: "#10191d", card: ["#ff5a1c", "#10191d"] },
+  client: { ground: "#a9d3e8", ink: "#0a1d28", card: ["#0a1d28", "#ffffff"] },
+  own: { ground: "#ffc52e", ink: "#1d1600", card: ["#1d1600", "#ffffff"] },
+  earlier: { ground: "#06372b", ink: "#f0fff8", card: ["#ff5a1c", "#10191d"] },
+  career: { ground: "#dbe3e6", ink: "#10191d", card: ["#10191d", "#ffffff"] },
+  contact: { ground: "#ffc52e", ink: "#1d1600", card: ["#1d1600", "#ffffff"] },
 };
 
-const palette = route.map(({ chapter }) => {
-  const { ground, ink, spark } = themes[chapter];
-  return { ground: new THREE.Color(ground), ink: new THREE.Color(ink), spark: new THREE.Color(spark) };
-});
+const palette = route.map(({ chapter }) => ({
+  ground: new THREE.Color(themes[chapter].ground),
+  ink: new THREE.Color(themes[chapter].ink),
+}));
 
-export type Theme = (typeof palette)[number];
+const ground = new THREE.Color();
+const ink = new THREE.Color();
 
-export const createTheme = (): Theme => ({ ground: new THREE.Color(), ink: new THREE.Color(), spark: new THREE.Color() });
-
-export function sampleTheme(position: number, out: Theme) {
+/** Blends the page's own colours to match the place on the route. */
+export function applyTheme(position: number, root: HTMLElement) {
   const index = Math.min(Math.floor(position), palette.length - 1);
-  const from = palette[index];
-  const to = palette[Math.min(index + 1, palette.length - 1)];
-  const t = position - index;
-  out.ground.lerpColors(from.ground, to.ground, t);
-  out.ink.lerpColors(from.ink, to.ink, t);
-  out.spark.lerpColors(from.spark, to.spark, t);
+  const next = Math.min(index + 1, palette.length - 1);
+  root.style.setProperty("--ground", ground.lerpColors(palette[index].ground, palette[next].ground, position - index).getStyle());
+  // Text switches late or early rather than passing through a grey that nobody can read.
+  root.style.setProperty("--ink", ink.copy(palette[Math.round(position)].ink).getStyle());
 }
